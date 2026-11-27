@@ -1,5 +1,13 @@
 [
   {
+    "title": "Test Deal From Termux",
+    "price": "₹499",
+    "store": "Flipkart",
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/300x200?text=Test+Deal",
+    "link": "https://example.com"
+  },
+  {
     "title": "Sample Cotton Shirt",
     "price": "₹399",
     "store": "Myntra",
