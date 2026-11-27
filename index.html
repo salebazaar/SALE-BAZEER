@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sale Bazaar - Best Deals & Offers</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #222; }
+    header { background: #111827; color: #fff; padding: 18px 16px; text-align: center; }
+    header h1 { margin: 0; font-size: 24px; }
+    header p { margin: 6px 0 0; font-size: 13px; color: #d1d5db; }
+    .controls { max-width: 1000px; margin: 16px auto; padding: 0 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+    input, select { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; flex: 1; min-width: 150px; }
+    .grid { max-width: 1000px; margin: 10px auto 30px; padding: 0 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .card { background: #fff; border-radius: 10px; padding: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; }
+    .card img { width: 100%; height: 170px; object-fit: cover; border-radius: 8px; background: #e5e7eb; }
+    .meta { font-size: 12px; color: #475569; margin-top: 8px; }
+    .title { font-size: 15px; font-weight: bold; margin: 6px 0; }
+    .price { font-size: 16px; font-weight: bold; color: #0f766e; margin-bottom: 10px; }
+    .btn { display: block; text-align: center; background: #2563eb; color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 14px; }
+    .btn:hover { background: #1d4ed8; }
+    footer { max-width: 1000px; margin: 20px auto; padding: 14px; text-align: center; font-size: 12px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sale Bazaar</h1>
+    <p>Search deals by keyword, store, and category</p>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Search products..." />
+    <select id="storeFilter">
+      <option value="ALL">All Stores</option>
+      <option value="Amazon">Amazon</option>
+      <option value="Flipkart">Flipkart</option>
+      <option value="Meesho">Meesho</option>
+      <option value="Myntra">Myntra</option>
+      <option value="Ajio">Ajio</option>
+      <option value="Shopsy">Shopsy</option>
+    </select>
+    <select id="categoryFilter">
+      <option value="ALL">All Categories</option>
+      <option value="Fashion">Fashion</option>
+      <option value="Electronics">Electronics</option>
+      <option value="Home">Home</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+
+  <div class="grid" id="dealsGrid"></div>
+
+  <footer>
+    <p>Disclaimer: Prices and availability are subject to change. Affiliate Disclosure: Some links on this page are affiliate links, and we may earn a commission at no extra cost to you.</p>
+  </footer>
+
+  <script>
+    const deals = [
+      {
+        title: "Sample Cotton Shirt",
+        price: "₹399",
+        store: "Myntra",
+        category: "Fashion",
+        image: "https://via.placeholder.com/300x200?text=Fashion+Deal",
+        link: "#"
+      },
+      {
+        title: "Sample Wireless Earbuds",
+        price: "₹799",
+        store: "Amazon",
+        category: "Electronics",
+        image: "https://via.placeholder.com/300x200?text=Electronics+Deal",
+        link: "#"
+      }
+    ];
+
+    const grid = document.getElementById("dealsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const storeFilter = document.getElementById("storeFilter");
+    const categoryFilter = document.getElementById("categoryFilter");
+
+    function renderDeals() {
+      const q = searchInput.value.toLowerCase().trim();
+      const s = storeFilter.value;
+      const c = categoryFilter.value;
+
+      const filtered = deals.filter(item => {
+        const matchesQuery = item.title.toLowerCase().includes(q);
+        const matchesStore = (s === "ALL") || (item.store.toLowerCase() === s.toLowerCase());
+        const matchesCat = (c === "ALL") || (item.category.toLowerCase() === c.toLowerCase());
+        return matchesQuery && matchesStore && matchesCat;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "<p>No matching deals found.</p>";
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="card">
+          <div>
+            <img src="${item.image}" alt="${item.title}" />
+            <div class="meta">${item.store} • ${item.category}</div>
+            <div class="title">${item.title}</div>
+          </div>
+          <div>
+            <div class="price">${item.price}</div>
+            <a class="btn" href="${item.link}" target="_blank" rel="nofollow noopener">View Deal</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    searchInput.addEventListener("input", renderDeals);
+    storeFilter.addEventListener("change", renderDeals);
+    categoryFilter.addEventListener("change", renderDeals);
+
+    renderDeals();
+  </script>
+</body>
+</html>
