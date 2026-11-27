@@ -1,5 +1,13 @@
 [
   {
+    "title": "Amazon Deal - B0F5BGTXGG",
+    "price": "₹299",
+    "store": "Amazon",
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/300x200?text=Amazon+Deal",
+    "link": "https://www.amazon.in/dp/B0F5BGTXGG?th=1&tag=lootifyy0b-21"
+  },
+  {
     "title": "Test Deal From Termux",
     "price": "₹499",
     "store": "Flipkart",
